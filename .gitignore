@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+
+# PHP / Composer
+/vendor/
+/composer.lock
+
+# IDEs
+.idea/
+.vscode/
+
+# Env
+.env
+
+# Logs
+*.log
+
+# Local dev
+/.env.local
+
+# Build artifacts
+/dist/
+
+# Local OS files
+*.swp
