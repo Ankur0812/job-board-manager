@@ -321,18 +321,32 @@ class Job {
 		}
 
 		$like = '%' . $wpdb->esc_like( $search_term ) . '%';
-		$search .= $wpdb->prepare(
-			" OR (jbm_meta.meta_key IN (%s, %s, %s, %s, %s) AND jbm_meta.meta_value LIKE %s)",
+		$search = $wpdb->prepare(
+			" AND (
+				(
+					{$wpdb->posts}.post_title LIKE %s
+					OR {$wpdb->posts}.post_excerpt LIKE %s
+					OR {$wpdb->posts}.post_content LIKE %s
+				)
+				OR (
+					jbm_meta.meta_key IN (%s, %s, %s, %s, %s)
+					AND jbm_meta.meta_value LIKE %s
+				)
+			)
+			AND {$wpdb->posts}.post_type = %s
+			AND {$wpdb->posts}.post_status = %s",
+			$like,
+			$like,
+			$like,
 			'job_title',
 			'company_name',
 			'salary',
 			'location',
 			'job_type',
-			$like
+			$like,
+			self::POST_TYPE,
+			'publish'
 		);
-
-		// Ensure only published job posts are returned
-		$search .= $wpdb->prepare( " AND {$wpdb->posts}.post_type = %s AND {$wpdb->posts}.post_status = %s", self::POST_TYPE, 'publish' );
 
 		return $search;
 	}
